@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="เข้าสู่ระบบบริการการศึกษา มหาวิทยาลัยแม่โจ้">
+  <meta name="theme-color" content="#ffffff">
+  <title>เข้าสู่ระบบ ระบบบริการการศึกษา มหาวิทยาลัยแม่โจ้</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Trirong:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        prefix: 'tw-',
+        corePlugins: { preflight: false },
+        theme: {
+          extend: {
+            colors: {
+              paddy: '#1f6b4a',
+              intanin: '#6b4fa8',
+              husk: '#d99a2b',
+              ink: '#12261c'
+            },
+            fontFamily: {
+              display: ['Trirong', 'serif'],
+              body: ['Anuphan', 'sans-serif']
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="home-page">
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <header class="home-head">
+    <div class="wrap home-head__inner">
+      <a class="home-logo" href="home.html" aria-label="มหาวิทยาลัยแม่โจ้ · ระบบบริการการศึกษา">
+        <img src="assets/mju_logo_main-resize.png" alt="ตราสัญลักษณ์มหาวิทยาลัยแม่โจ้" width="360" height="60">
+      </a>
+
+      <div class="dropdown">
+        <button class="home-burger" type="button" id="menuButton" data-bs-toggle="dropdown" aria-expanded="false"
+          aria-label="เปิดเมนู">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end menu-drop" aria-labelledby="menuButton">
+          <li><a class="dropdown-item" href="home.html">หน้าเเรก</a></li>
+          <li><a class="dropdown-item active" href="reg_register.html" aria-current="page">เข้าสู่ระบบ</a></li>
+          <li><a class="dropdown-item" href="studentsSerach.html">ค้นหาตารางนักศึกษา</a></li>
+          <li><a class="dropdown-item" href="mjucalender.html">ปฏิทินการศึกษา</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="login-cover" id="loginCover"
+      style="background-image: url('assets/bg1.jpg'), linear-gradient(158deg, var(--paddy-dk), var(--paddy) 70%, #2a7d57)">
+
+      <div class="login-box">
+        <h1 class="login-box__title">เข้าสู่ระบบสำหรับ<br>นักศึกษา</h1>
+
+        <form id="signinForm" novalidate>
+          <div class="line-field">
+            <label class="sr-only" for="username">อีเมลผู้ใช้</label>
+            <input type="email" id="username" name="username" placeholder="อีเมล@mju.ac.th" autocomplete="username"
+              required>
+          </div>
+
+          <div class="line-field">
+            <label class="sr-only" for="password">รหัสผ่าน</label>
+            <input type="password" id="password" name="password" placeholder="วันเกิดเดือนปีคศ"
+              autocomplete="current-password" required>
+          </div>
+
+          <div class="login-box__row">
+            <label for="remember">
+              <input type="checkbox" id="remember">
+              จดจำฉันในเว็ปนี้
+            </label>
+          </div>
+
+          <button class="login-box__submit" type="submit">เข้าสู่ระบบ</button>
+
+          <p class="note tw-mt-4" id="formNote" hidden role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

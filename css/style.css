@@ -1,0 +1,1862 @@
+/* css for web by me 20%*/ 
+:root {
+  /* สีหลัก: ทุ่งนา–อินทนิล–รวงข้าว (อ้างอิงอัตลักษณ์เกษตรของแม่โจ้) */
+  --ink: #12261c;
+  --paddy: #1f6b4a;
+  --paddy-dk: #0e3b27;
+  --paddy-lt: #e7f0ea;
+  --intanin: #6b4fa8;
+  --intanin-lt: #efeaf8;
+  --husk: #e8e42b;
+  --husk-lt: #fbf1dc;
+  --clay: #b23b2a;
+  --clay-lt: #fbeae7;
+
+  --mist: #f5f7f2;
+  --paper: #ffffff;
+  --line: #dfe5da;
+  --muted: #5c6b60;
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+
+  --shadow-sm: 0 1px 2px rgba(18, 38, 28, .06);
+  --shadow: 0 10px 30px -18px rgba(18, 38, 28, .45);
+
+  --step: .75rem;
+  --ff-display: "Trirong", "Noto Serif Thai", Georgia, serif;
+  --ff-body: "Anuphan", "IBM Plex Sans Thai", "Segoe UI", sans-serif;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { height: 100%; scroll-behavior: smooth; }
+
+html,
+body { overflow-x: clip; }
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: var(--ff-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body > main { flex: 1 0 auto; width: 100%; }
+body > footer { flex-shrink: 0; }
+
+img,
+svg { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--ff-display);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+
+p { margin: 0; }
+
+a { color: var(--paddy); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+::selection { background: var(--husk); color: var(--ink); }
+
+:focus-visible {
+  outline: 3px solid var(--intanin);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* คอนเทนเนอร์ตามสูตรในใบงาน: width: min(100% - 2rem, 75rem) */
+.wrap {
+  width: min(100% - 2rem, 75rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1200;
+  padding: .7rem 1.1rem;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 0 0 var(--radius-sm) 0;
+}
+.skip-link:focus { left: 0; }
+
+/* ป้ายกำกับเล็ก ๆ ใช้บอกบริบทของบล็อก */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin: 0 0 .5rem;
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--paddy);
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--husk);
+}
+
+.section-title { font-size: 1.35rem; }
+
+.muted { color: var(--muted); }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ---------- 3. ปุ่ม ---------- */
+.btn-solid,
+.btn-ghost,
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .62rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--ff-body);
+  font-size: .92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.btn-solid:hover,
+.btn-ghost:hover,
+.btn-quiet:hover { text-decoration: none; transform: translateY(-1px); }
+
+.btn-solid { background: var(--paddy); color: #fff; }
+.btn-solid:hover { background: var(--paddy-dk); color: #fff; }
+
+.btn-ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .45); }
+.btn-ghost:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+
+.btn-quiet { background: var(--paper); color: var(--ink); border-color: var(--line); }
+.btn-quiet:hover { border-color: var(--paddy); color: var(--paddy); }
+
+.btn-block { width: 100%; }
+
+/* ---------- 4. แถบบนสุด + หัวเว็บ ---------- */
+.utilbar {
+  background: var(--ink);
+  color: rgba(255, 255, 255, .82);
+  font-size: .78rem;
+}
+.utilbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  padding-block: .45rem;
+}
+.utilbar a { color: inherit; }
+.utilbar a:hover { color: var(--husk); text-decoration: none; }
+.utilbar__links {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.masthead__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 68px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--ink);
+  min-width: 0;
+}
+.brand:hover { text-decoration: none; }
+.brand__mark { flex: 0 0 auto; width: 42px; height: 42px; }
+.brand__name {
+  font-family: var(--ff-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+.brand__sub {
+  display: block;
+  font-size: .72rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.mainnav {
+  align-items: center;
+  gap: .35rem;
+}
+.mainnav a {
+  padding: .5rem .8rem;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: .93rem;
+  font-weight: 500;
+}
+.mainnav a:hover { background: var(--paddy-lt); color: var(--paddy-dk); text-decoration: none; }
+.mainnav a[aria-current="page"] {
+  background: var(--paddy-lt);
+  color: var(--paddy-dk);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--husk);
+}
+
+.masthead__actions { display: flex; align-items: center; gap: .55rem; }
+
+.navtoggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.navtoggle:hover { border-color: var(--paddy); color: var(--paddy); }
+
+/* เมนูลิ้นชักสำหรับจอเล็ก (Bootstrap offcanvas) */
+.drawer { background: var(--paper); }
+.drawer .offcanvas-header { border-bottom: 1px solid var(--line); }
+.drawer__list {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.drawer__list a {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .8rem .9rem;
+  border-radius: 12px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.drawer__list a:hover { background: var(--paddy-lt); text-decoration: none; }
+.drawer__list a[aria-current="page"] { background: var(--paddy-lt); color: var(--paddy-dk); font-weight: 600; }
+
+/* ---------- 5. Hero + แถบฤดูกาลการศึกษา (signature) ---------- */
+.hero {
+  position: relative;
+  padding-block: 2.25rem 2.75rem;
+  background:
+    radial-gradient(1100px 420px at 88% -12%, rgba(107, 79, 168, .30), transparent 62%),
+    linear-gradient(158deg, var(--paddy-dk) 0%, var(--paddy) 58%, #2a7d57 100%);
+  color: #fff;
+  overflow: hidden;
+}
+/* ลายร่องนา: เส้นแนวนอนจาง ๆ เป็นพื้นหลังแทนภาพถ่าย */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(180deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 14px);
+  pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+
+.hero .eyebrow { color: var(--husk); }
+.hero .eyebrow::before { background: rgba(255, 255, 255, .6); }
+
+.hero__title {
+  font-size: clamp(1.85rem, 6.2vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.hero__lead {
+  max-width: 46ch;
+  margin-top: .7rem;
+  color: rgba(255, 255, 255, .84);
+  font-size: 1rem;
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1.35rem;
+}
+
+.term-card {
+  margin-top: 1.9rem;
+  padding: 1.15rem 1.15rem 1.35rem;
+  background: rgba(255, 255, 255, .10);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: var(--radius-lg);
+}
+.term-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .35rem .9rem;
+  margin-bottom: 1.4rem;
+}
+.term-card__label {
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .7);
+}
+.term-card__next { font-size: .95rem; color: #fff; }
+.term-card__next strong { color: var(--husk); font-size: 1.15rem; }
+
+/* --- แถบฤดูกาล: มือถือ = รางแนวตั้ง --- */
+.track {
+  --now: 62;
+  position: relative;
+  display: grid;
+  gap: 1.05rem;
+  margin: 0;
+  padding: 0 0 0 2rem;
+  list-style: none;
+}
+.track::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: .55rem;
+  bottom: .55rem;
+  width: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .22);
+}
+.track::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: .55rem;
+  width: 3px;
+  height: calc((100% - 1.1rem) * var(--now) / 100);
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--husk), #f2d08a);
+  transition: height .6s ease;
+}
+
+.track__stop { position: relative; min-width: 0; }
+.track__stop::before {
+  content: "";
+  position: absolute;
+  left: -2rem;
+  top: .5rem;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--paddy-dk);
+  border: 3px solid rgba(255, 255, 255, .35);
+  transition: background-color .3s ease, border-color .3s ease;
+}
+.track__stop.is-done::before { background: var(--husk); border-color: var(--husk); }
+.track__stop.is-now::before {
+  background: #fff;
+  border-color: var(--husk);
+  box-shadow: 0 0 0 5px rgba(217, 154, 43, .3);
+}
+
+.track__name {
+  display: block;
+  font-family: var(--ff-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+.track__date {
+  display: block;
+  font-size: .8rem;
+  color: rgba(255, 255, 255, .72);
+}
+.track__stop.is-done .track__name { color: rgba(255, 255, 255, .72); }
+
+/* ---------- 6. การ์ดและกล่องเนื้อหา ---------- */
+.section { padding-block: 2.4rem; }
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .85rem 1.15rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--ff-display);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.card__body { padding: 1.15rem; }
+
+/* ตารางบริการ: Grid แบบ auto-fit ตามตัวอย่างในใบงาน */
+.service-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: 1.15rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.service:hover {
+  transform: translateY(-3px);
+  border-color: var(--paddy);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+}
+.service__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: .45rem;
+  border-radius: 12px;
+  background: var(--paddy-lt);
+  color: var(--paddy-dk);
+}
+.service:nth-child(2) .service__icon { background: var(--intanin-lt); color: var(--intanin); }
+.service:nth-child(3) .service__icon { background: var(--husk-lt); color: #92661a; }
+.service:nth-child(5) .service__icon { background: var(--intanin-lt); color: var(--intanin); }
+.service:nth-child(6) .service__icon { background: var(--husk-lt); color: #92661a; }
+.service__name { font-family: var(--ff-display); font-size: 1.02rem; font-weight: 600; }
+.service__desc { font-size: .86rem; color: var(--muted); line-height: 1.5; }
+
+/* ---------- 7. ประกาศ ---------- */
+.feed { display: grid; gap: .1rem; }
+
+.notice {
+  position: relative;
+  display: grid;
+  gap: .4rem;
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--line);
+  transition: background-color .2s ease;
+}
+.notice:last-child { border-bottom: 0; }
+.notice::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--paddy);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .22s ease;
+}
+.notice:hover { background: var(--paddy-lt); }
+.notice:hover::before { transform: scaleY(1); }
+
+.notice__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .7rem;
+  font-size: .78rem;
+  color: var(--muted);
+}
+.notice__title {
+  font-family: var(--ff-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.notice__title:hover { color: var(--paddy-dk); text-decoration: none; }
+.notice__excerpt { font-size: .88rem; color: var(--muted); }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: .12rem .55rem;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.tag--urgent { background: var(--clay-lt); color: var(--clay); }
+.tag--exam { background: var(--intanin-lt); color: var(--intanin); }
+.tag--pay { background: var(--husk-lt); color: #92661a; }
+.tag--info { background: var(--paddy-lt); color: var(--paddy-dk); }
+
+/* ---------- 8. คอลัมน์ขวา ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+  align-items: start;
+}
+
+.rail { display: grid; gap: 1.35rem; }
+
+.countdown {
+  padding: 1.25rem;
+  background: linear-gradient(150deg, var(--intanin) 0%, #513a86 100%);
+  border-radius: var(--radius);
+  color: #fff;
+}
+.countdown__label {
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .72);
+}
+.countdown__value {
+  display: flex;
+  align-items: baseline;
+  gap: .4rem;
+  margin-top: .3rem;
+  font-family: var(--ff-display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.countdown__value span { font-size: 1rem; font-weight: 500; }
+.countdown__what { margin-top: .55rem; font-size: .92rem; color: rgba(255, 255, 255, .88); }
+
+.datelist { display: grid; gap: .1rem; margin: 0; padding: 0; }
+.datelist > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+  padding: .7rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+.datelist > div:last-child { border-bottom: 0; }
+.datelist dt { font-size: .92rem; font-weight: 500; }
+.datelist dd { margin: 0; font-size: .85rem; color: var(--muted); }
+
+/* Accordion ของ Bootstrap ปรับให้เข้าธีม */
+.accordion { --bs-accordion-border-color: var(--line); --bs-accordion-btn-focus-box-shadow: none; }
+.accordion-button {
+  font-family: var(--ff-body);
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.accordion-button:not(.collapsed) { background: var(--paddy-lt); color: var(--paddy-dk); }
+.accordion-body { font-size: .89rem; color: var(--muted); }
+
+/* ---------- 9. ปฏิทินการศึกษา ---------- */
+.pagehead {
+  padding-block: 1.8rem;
+  background: linear-gradient(150deg, var(--paddy-dk), var(--paddy));
+  color: #fff;
+}
+.pagehead h1 { font-size: clamp(1.5rem, 5vw, 2.25rem); font-weight: 700; }
+.pagehead p { margin-top: .45rem; color: rgba(255, 255, 255, .82); font-size: .95rem; }
+.pagehead .eyebrow { color: var(--husk); }
+.pagehead .eyebrow::before { background: rgba(255, 255, 255, .6); }
+
+.filters { padding: 1.15rem; }
+.filters label {
+  display: block;
+  margin-bottom: .3rem;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.form-select,
+.field {
+  width: 100%;
+  padding: .62rem .8rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: var(--ff-body);
+  font-size: .93rem;
+  color: var(--ink);
+}
+.form-select:focus,
+.field:focus {
+  outline: none;
+  border-color: var(--paddy);
+  box-shadow: 0 0 0 3px rgba(31, 107, 74, .18);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .18rem .6rem;
+  border-radius: 999px;
+  font-size: .76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.chip--done { background: #eef1ec; color: var(--muted); }
+.chip--now { background: var(--paddy-lt); color: var(--paddy-dk); }
+.chip--next { background: var(--husk-lt); color: #92661a; }
+
+.cal { width: 100%; border-collapse: collapse; }
+.cal caption {
+  padding: .9rem 1.15rem;
+  text-align: left;
+  font-family: var(--ff-display);
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.cal th,
+.cal td { text-align: left; }
+.cal__group td {
+  padding: .8rem 1.15rem .35rem;
+  font-family: var(--ff-display);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--paddy);
+  background: var(--paddy-lt);
+}
+.cal__sub { padding-left: 2rem !important; color: var(--muted); }
+
+/* ---------- 10. หน้าเข้าสู่ระบบ ---------- */
+.auth { display: grid; grid-template-columns: 1fr; min-height: 100%; }
+
+.auth__aside {
+  padding: 2.2rem 0 2.6rem;
+  background:
+    radial-gradient(900px 380px at 15% 0%, rgba(107, 79, 168, .38), transparent 60%),
+    linear-gradient(158deg, var(--paddy-dk), var(--paddy));
+  color: #fff;
+}
+.auth__aside h2 { font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 700; }
+.auth__aside p { margin-top: .6rem; color: rgba(255, 255, 255, .82); }
+.auth__points {
+  display: grid;
+  gap: .7rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.auth__points li {
+  display: flex;
+  align-items: start;
+  gap: .6rem;
+  font-size: .92rem;
+  color: rgba(255, 255, 255, .9);
+}
+.auth__points svg { flex: 0 0 auto; margin-top: .25rem; }
+
+.auth__panel { display: flex; align-items: center; justify-content: center; padding-block: 2.2rem; }
+.auth__card { width: 100%; max-width: 27rem; padding: 1.6rem; }
+
+.formrow { margin-bottom: 1rem; }
+.formrow label {
+  display: block;
+  margin-bottom: .35rem;
+  font-size: .86rem;
+  font-weight: 600;
+}
+.inputgroup { display: flex; align-items: stretch; }
+.inputgroup .field { border-radius: 10px 0 0 10px; }
+.inputgroup__suffix {
+  display: flex;
+  align-items: center;
+  padding-inline: .8rem;
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-left: 0;
+  border-radius: 0 10px 10px 0;
+  font-size: .88rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.pw { position: relative; }
+.pw .field { padding-right: 3.2rem; }
+.pw__toggle {
+  position: absolute;
+  right: .35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: .35rem .6rem;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pw__toggle:hover { color: var(--paddy); background: var(--paddy-lt); }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: 1.3rem 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.sso {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .5rem;
+}
+.sso button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .35rem;
+  padding: .75rem .3rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-family: var(--ff-body);
+  font-size: .74rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .18s ease, background-color .18s ease;
+}
+.sso button:hover { border-color: var(--paddy); background: var(--paddy-lt); }
+
+.note {
+  display: flex;
+  gap: .55rem;
+  padding: .7rem .85rem;
+  border-radius: 10px;
+  background: var(--husk-lt);
+  color: #7a5514;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+.note[hidden] { display: none; }
+
+/* ---------- 11. ท้ายเว็บ ---------- */
+.footer {
+  margin-top: 2.5rem;
+  padding-block: 2.2rem 1.4rem;
+  background: var(--ink);
+  color: rgba(255, 255, 255, .74);
+  font-size: .88rem;
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.6rem;
+}
+.footer h3 {
+  margin-bottom: .7rem;
+  color: #fff;
+  font-size: .95rem;
+  letter-spacing: .04em;
+}
+.footer ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
+.footer a { color: rgba(255, 255, 255, .74); }
+.footer a:hover { color: var(--husk); text-decoration: none; }
+.footer__base {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  justify-content: space-between;
+  margin-top: 1.8rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  font-size: .8rem;
+  color: rgba(255, 255, 255, .55);
+}
+
+/* ============================================================
+   12. Media Queries — Tablet ตั้งแต่ 768px
+   ============================================================ */
+@media (min-width: 768px) {
+  .service-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+
+  .hero { padding-block: 3.2rem 3.6rem; }
+
+  .term-card { padding: 1.5rem 1.75rem 1.75rem; }
+
+  /* แถบฤดูกาลเปลี่ยนเป็นรางแนวนอน 5 ช่วง */
+  .track {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    padding: 2.1rem 0 0;
+  }
+  .track::before {
+    left: 10%;
+    right: 10%;
+    top: .55rem;
+    bottom: auto;
+    width: auto;
+    height: 3px;
+  }
+  .track::after {
+    left: 10%;
+    top: .55rem;
+    width: calc((100% - 20%) * var(--now) / 100);
+    height: 3px;
+    background: linear-gradient(90deg, var(--husk), #f2d08a);
+    transition: width .6s ease;
+  }
+  .track__stop {
+    padding-inline: .5rem;
+    text-align: center;
+  }
+  .track__stop::before {
+    left: 50%;
+    top: calc(-1.55rem - 7px);
+    transform: translateX(-50%);
+  }
+  .track__name { font-size: .95rem; }
+  .track__date { font-size: .76rem; }
+
+  .footer__grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+
+  .auth { grid-template-columns: 1fr; }
+  .auth__aside { padding-block: 2.6rem 3rem; }
+}
+
+/* ============================================================
+   13. Media Queries — Desktop ตั้งแต่ 1024px
+   ============================================================ */
+@media (min-width: 1024px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 330px; gap: 1.75rem; }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .section { padding-block: 3rem; }
+
+  .auth { grid-template-columns: 1.05fr .95fr; }
+  .auth__aside {
+    display: flex;
+    align-items: center;
+    padding-block: 3.5rem;
+  }
+  .auth__panel { padding-block: 3.5rem; }
+
+  /* ตารางปฏิทินเต็มรูปแบบบนจอกว้าง */
+  .cal thead th {
+    padding: .85rem 1.15rem;
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--ff-display);
+    font-size: .86rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    white-space: nowrap;
+  }
+  .cal tbody td.tabular { white-space: nowrap; }
+  .cal tbody td {
+    padding: .75rem 1.15rem;
+    border-bottom: 1px solid var(--line);
+    font-size: .92rem;
+    vertical-align: top;
+  }
+  .cal tbody tr:nth-child(odd) { background: #fbfcfa; }
+  .cal tbody tr.cal__group { background: var(--paddy-lt); }
+  .cal tbody tr:hover { background: var(--paddy-lt); }
+}
+
+/* ============================================================
+   14. Media Queries — จอกว้างมาก ตั้งแต่ 1440px
+   ============================================================ */
+@media (min-width: 1440px) {
+  body { font-size: 17px; }
+  .layout { grid-template-columns: minmax(0, 1fr) 360px; gap: 2.25rem; }
+  .hero { padding-block: 4rem 4.5rem; }
+}
+
+/* ============================================================
+   15. ตารางปฏิทินบนมือถือ: แปลงแถวเป็นการ์ด ไม่ให้เลื่อนแนวนอน
+   ============================================================ */
+@media (max-width: 1023.98px) {
+  .cal thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .cal,
+  .cal caption,
+  .cal tbody,
+  .cal tr,
+  .cal td { display: block; width: 100%; }
+
+  .cal tbody tr {
+    padding: .9rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .cal tbody tr:last-child { border-bottom: 0; }
+
+  .cal td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .3rem 1rem;
+    padding: .2rem 0;
+    font-size: .9rem;
+  }
+  .cal td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .cal td[data-label="รายการ"] {
+    display: block;
+    margin-bottom: .35rem;
+    font-family: var(--ff-display);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .cal td[data-label="รายการ"]::before { content: none; }
+  .cal__sub { padding-left: 0 !important; }
+  .cal__group td { padding: .7rem 1rem; }
+  .cal__group td::before { content: none; }
+}
+
+/* ---------- 16. เคารพการตั้งค่าลดการเคลื่อนไหว ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+/* ---------- 17. รายละเอียดเพิ่มเติมที่ไม่พึ่ง utility class ---------- */
+.card--clip { overflow: hidden; }
+
+.auth + .footer { margin-top: 0; }
+
+.footer__base--solo {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+@media (min-width: 1024px) {
+  .auth__inner { width: min(100% - 3rem, 32rem); margin-inline: auto; }
+}
+
+/* ============================================================
+   18. โครงหลักที่ต้องทำงานได้เสมอ
+   ส่วนที่ขาดไม่ได้ (เมนู, ลิ้นชัก) เขียนด้วย CSS ของโปรเจกต์เอง
+   ไม่ผูกกับ utility class จาก CDN เพื่อให้หน้าเว็บใช้งานได้แม้เปิดแบบออฟไลน์
+   ============================================================ */
+.mainnav { display: none; }
+.hide-xs { display: none; }
+
+/* ลิ้นชักเมนู: สถานะเริ่มต้นเข้ากันได้กับคลาส .show ของ Bootstrap */
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1045;
+  width: min(88vw, 20rem);
+  max-width: 100%;
+  height: 100%;
+  visibility: hidden;
+  transform: translateX(100%);
+  transition: transform .3s ease-in-out;
+}
+.drawer.show,
+.drawer.showing {
+  visibility: visible;
+  transform: none;
+}
+
+@media (min-width: 480px) {
+  .hide-xs { display: inline-flex; }
+}
+
+@media (min-width: 1024px) {
+  .mainnav { display: flex; }
+  .navtoggle { display: none; }
+}
+
+/* ---------- 19. ส่วนประกอบย่อยของฟอร์มและรายการสถานะ ---------- */
+.auth__lead { margin: .3rem 0 1.5rem; }
+
+.formrow--split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-bottom: 1.1rem;
+}
+.formrow--split label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0;
+  font-size: .88rem;
+  font-weight: 400;
+}
+.formrow--split input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--paddy); margin: 0; }
+.formrow--split a { font-size: .88rem; }
+
+.stack-sm > * + * { margin-top: .8rem; }
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+.auth__help { margin-top: 1.5rem; text-align: center; font-size: .8rem; }
+
+.small-note { font-size: .88rem; line-height: 1.55; }
+.drawer .btn-solid { margin-top: 1rem; }
+.note + * { margin-top: 1rem; }
+
+/* ============================================================
+   20. หน้าต้อนรับ (home.html) — แถบโลโก้ + ภาพปกเต็มจอ
+   ============================================================ */
+.home-page { --head-h: 72px; }
+
+.home-head {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.home-head__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--head-h);
+  padding-block: .6rem;
+}
+
+.home-logo { display: block; }
+.home-logo img {
+  width: auto;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* ปุ่มเมนูสามขีดแบบเส้นยาว */
+.home-burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 46px;
+  height: 44px;
+  padding: 0 2px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.home-burger span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: background-color .18s ease;
+}
+.home-burger:hover span { background: var(--paddy); }
+
+/* ภาพปก: ถ้ายังไม่ใส่รูป จะแสดงพื้นไล่สีเขียวแทน ไม่พังหน้า */
+/* ภาพพื้นหลังกำหนดที่ inline style="background-image:..." ของแต่ละหน้าโดยตรง
+   (ไม่ใช้ CSS custom property เก็บ url() แล้ว เพราะตามสเปก CSS ค่า url() ในตัวแปร
+   จะอ้างอิงตำแหน่งจากไฟล์ .css นี้ ไม่ใช่จากไฟล์ .html ทำให้ path จากหน้าเพี้ยนเสมอ)
+   ค่าด้านล่างคือค่าเริ่มต้นเวลายังไม่ตั้ง inline style: ไล่สีเขียวล้วน ไม่พังหน้า */
+.cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - var(--head-h));
+  padding-block: 4rem;
+  background-color: var(--paddy-dk);
+  background-image: linear-gradient(158deg, var(--paddy-dk), var(--paddy) 70%, #2a7d57);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+/* ชั้นไล่สีบาง ๆ ให้ตัวหนังสือขาวอ่านออกบนภาพถ่ายทุกแบบ */
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 24, 16, .30) 0%, rgba(9, 24, 16, .12) 45%, rgba(9, 24, 16, .42) 100%);
+}
+.cover__inner { position: relative; z-index: 1; }
+
+.cover__title {
+  font-family: var(--ff-body);
+  font-size: clamp(2rem, 7.5vw, 4.6rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -.01em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .35);
+}
+
+.cover__lead {
+  max-width: 62ch;
+  margin: 1.4rem auto 0;
+  font-size: clamp(1rem, 2.4vw, 1.45rem);
+  font-weight: 300;
+  color: rgba(255, 255, 255, .95);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .35);
+}
+
+.cover__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2.5rem;
+  padding: .85rem 2.6rem;
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 999px;
+  color: #fff;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 400;
+  letter-spacing: .01em;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.cover__cta:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--paddy-dk);
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .home-page { --head-h: 96px; }
+  .home-logo img { height: 56px; }
+  .home-burger { width: 58px; height: 46px; gap: 8px; }
+  .cover__lead { margin-top: 1.8rem; }
+  .cover__cta { margin-top: 3.2rem; }
+}
+
+@media (min-width: 1440px) {
+  .home-page { --head-h: 104px; }
+  .home-logo img { height: 62px; }
+}
+
+/* ============================================================
+   21. หน้าเข้าสู่ระบบแบบเต็มจอ (login2.html)
+   ============================================================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* เหตุผลเดียวกับ .cover ด้านบน: ตั้งรูปที่ inline background-image ไม่ใช้ --cover-image */
+.login-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - var(--head-h));
+  padding-block: 3rem;
+  background-color: var(--paddy-dk);
+  background-image: linear-gradient(158deg, var(--paddy-dk), var(--paddy) 70%, #2a7d57);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  overflow: hidden;
+}
+.login-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 24, 16, .22);
+}
+
+/* จุดเปลี่ยนรูปพื้นหลัง มุมขวาบน */
+.cover-dots {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.25rem;
+  z-index: 2;
+  display: flex;
+  gap: .55rem;
+  padding: .45rem .6rem;
+  background: rgba(9, 24, 16, .28);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+.cover-dots button {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .55);
+  cursor: pointer;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.cover-dots button:hover { transform: scale(1.15); }
+.cover-dots button.is-active { background: var(--husk); }
+
+/* กล่องฟอร์ม */
+.login-box {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2rem, 32rem);
+  padding: 2.4rem 1.75rem 2.6rem;
+  background: rgba(16, 24, 46, .62);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 4px;
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .7);
+  backdrop-filter: blur(14px);
+  color: #fff;
+}
+
+.login-box__title {
+  margin-bottom: 2rem;
+  font-family: var(--ff-body);
+  font-size: clamp(1.9rem, 5vw, 2.5rem);
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: .01em;
+}
+
+/* ช่องกรอกแบบเส้นใต้ */
+.line-field { margin-bottom: 1.9rem; }
+.line-field input {
+  width: 100%;
+  padding: .35rem 0 .6rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .55);
+  color: #fff;
+  font-family: var(--ff-body);
+  font-size: 1.06rem;
+  transition: border-color .2s ease;
+}
+.line-field input::placeholder { color: rgba(255, 255, 255, .82); }
+.line-field input:focus {
+  outline: none;
+  border-bottom-color: var(--husk);
+}
+/* กันไม่ให้ autofill ของเบราว์เซอร์เปลี่ยนพื้นหลังช่องเป็นสีขาว */
+.line-field input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.login-box__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  margin-bottom: 2rem;
+  font-size: 1.02rem;
+}
+.login-box__row label {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0;
+  cursor: pointer;
+}
+.login-box__row input[type="checkbox"] {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  accent-color: var(--husk);
+}
+.login-box__row a { color: #fff; }
+.login-box__row a:hover { color: var(--husk); text-decoration: none; }
+
+.login-box__submit {
+  display: block;
+  width: 100%;
+  padding: .9rem 1rem;
+  background: #fdf3f3;
+  border: 0;
+  border-radius: 3px;
+  color: #1a1a2e;
+  font-family: var(--ff-body);
+  font-size: 1.12rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .2s ease, transform .15s ease;
+}
+.login-box__submit:hover { background: #fff; transform: translateY(-1px); }
+
+.login-box .note {
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .login-box { padding: 2.8rem 2.6rem 3rem; }
+  .cover-dots { top: 1.5rem; right: 2rem; }
+}
+
+/* ============================================================
+   22. หน้าค้นหาตารางเรียนนักศึกษา (studentsSerach.html)
+   กรอบโปร่งใสวางบนรูปพื้นหลังเต็มจอ + เมนูสามขีดแบบ dropdown
+   ============================================================ */
+
+/* เมนู dropdown ของปุ่มสามขีด
+   กำหนดสถานะเริ่มต้นเองให้เข้ากันได้กับคลาส .show ของ Bootstrap
+   เพื่อไม่ให้เมนูค้างเปิดถ้าเปิดไฟล์แบบออฟไลน์ */
+.dropdown { position: relative; }
+
+.menu-drop {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1000;
+  /* กำหนดความกว้างเองด้วย ไม่พึ่ง --bs-dropdown-min-width ของ Bootstrap
+     เพื่อให้เมนูไม่แคบจนข้อความตัดบรรทัดถ้า CDN โหลดไม่สำเร็จ */
+  min-width: 16rem;
+  max-width: calc(100vw - 2rem);
+  margin: .5rem 0 0;
+  list-style: none;
+  --bs-dropdown-min-width: 15rem;
+  padding: .4rem;
+  background: rgba(255, 255, 255, .96);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 20px 45px -22px rgba(18, 38, 28, .55);
+  backdrop-filter: blur(10px);
+}
+.menu-drop.show { display: block; }
+.menu-drop li { list-style: none; }
+
+.menu-drop .dropdown-item {
+  display: block;
+  width: 100%;
+  padding: .7rem .9rem;
+  white-space: nowrap;
+  border-radius: 10px;
+  color: var(--ink);
+  font-family: var(--ff-body);
+  font-size: .98rem;
+  font-weight: 500;
+}
+.menu-drop .dropdown-item:hover,
+.menu-drop .dropdown-item:focus { background: var(--paddy-lt); color: var(--paddy-dk); }
+.menu-drop .dropdown-item.active {
+  background: var(--paddy-lt);
+  color: var(--paddy-dk);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--husk);
+}
+
+/* พื้นหลังเต็มจอ: ถ้ายังไม่ใส่รูป จะแสดงพื้นไล่สีเขียวแทน */
+/* เหตุผลเดียวกับ .cover ด้านบน: ตั้งรูปที่ inline background-image ไม่ใช้ --cover-image */
+.search-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - var(--head-h));
+  padding-block: 2.5rem 3rem;
+  background-color: var(--paddy-dk);
+  background-image: linear-gradient(158deg, var(--paddy-dk), var(--paddy) 70%, #2a7d57);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: scroll;
+}
+.search-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 24, 16, .34);
+}
+.search-cover > .wrap { position: relative; z-index: 1; }
+
+/* กรอบโปร่งใส */
+.glass {
+  width: 100%;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 70px -32px rgba(0, 0, 0, .65);
+  backdrop-filter: blur(16px);
+  color: #fff;
+  overflow: hidden;
+}
+
+.glass__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  padding: 1.2rem 1.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .2);
+}
+.glass__title {
+  font-family: var(--ff-display);
+  font-size: clamp(1.35rem, 4vw, 1.9rem);
+  font-weight: 600;
+  color: #fff;
+}
+
+.lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .9rem;
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 999px;
+  color: #fff;
+  font-family: var(--ff-body);
+  font-size: .84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+.lang-pill:hover { background: #fff; color: var(--paddy-dk); }
+
+.glass__body { padding: 1.35rem; }
+
+.glass-label {
+  display: block;
+  margin-bottom: .35rem;
+  font-size: .84rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, .88);
+}
+
+.glass-field {
+  width: 100%;
+  padding: .65rem .85rem;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 10px;
+  color: #fff;
+  font-family: var(--ff-body);
+  font-size: .95rem;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.glass-field::placeholder { color: rgba(255, 255, 255, .6); }
+.glass-field:focus {
+  outline: none;
+  background: rgba(255, 255, 255, .2);
+  border-color: var(--husk);
+  box-shadow: 0 0 0 3px rgba(217, 154, 43, .25);
+}
+/* ตัวเลือกใน select ต้องเป็นพื้นทึบ ไม่งั้นอ่านไม่ออกบนบางเบราว์เซอร์ */
+.glass-field option { background: #14312a; color: #fff; }
+
+.glass__actions {
+  display: flex;
+  gap: .6rem;
+  height: 100%;
+  align-items: end;
+}
+.btn-search,
+.btn-reset {
+  flex: 1 1 auto;
+  padding: .68rem 1.1rem;
+  border-radius: 10px;
+  font-family: var(--ff-body);
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, transform .15s ease;
+}
+.btn-search {
+  background: var(--husk);
+  border: 1px solid var(--husk);
+  color: #2a1c05;
+}
+.btn-search:hover { background: #e9ad3f; transform: translateY(-1px); }
+.btn-reset {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .45);
+  color: #fff;
+}
+.btn-reset:hover { background: rgba(255, 255, 255, .16); }
+
+.glass__note {
+  margin-top: 1rem;
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+}
+
+/* คำแนะนำ */
+.glass__hint {
+  padding: 1.2rem 1.35rem;
+  background: rgba(9, 24, 16, .22);
+  border-top: 1px solid rgba(255, 255, 255, .18);
+}
+.glass__hint-title {
+  margin-bottom: .6rem;
+  font-family: var(--ff-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--husk);
+}
+.hint-list {
+  display: grid;
+  gap: .4rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: .9rem;
+  color: rgba(255, 255, 255, .9);
+}
+.hint-list b { font-weight: 600; color: #fff; }
+.hint-list code {
+  padding: .05rem .4rem;
+  background: rgba(255, 255, 255, .18);
+  border-radius: 6px;
+  color: #fff;
+  font-size: .88em;
+}
+
+/* พื้นที่ผลการค้นหา */
+.glass__result {
+  padding: 1.2rem 1.35rem;
+  border-top: 1px solid rgba(255, 255, 255, .18);
+}
+.result-empty {
+  padding: 1.4rem 1rem;
+  border: 1px dashed rgba(255, 255, 255, .32);
+  border-radius: 12px;
+  text-align: center;
+  font-size: .9rem;
+  color: rgba(255, 255, 255, .78);
+}
+
+.result-table { width: 100%; border-collapse: collapse; color: #fff; }
+.result-table caption {
+  padding-bottom: .6rem;
+  text-align: left;
+  font-size: .86rem;
+  color: rgba(255, 255, 255, .78);
+}
+.result-table th,
+.result-table td {
+  padding: .6rem .7rem;
+  text-align: left;
+  font-size: .9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .16);
+}
+.result-table th {
+  font-family: var(--ff-display);
+  font-weight: 600;
+  color: var(--husk);
+  white-space: nowrap;
+}
+
+/* ท้ายหน้าแบบโปร่ง */
+.cover-foot {
+  margin-top: 1.35rem;
+  text-align: center;
+  color: rgba(255, 255, 255, .82);
+  font-size: .82rem;
+}
+.cover-foot__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem 1rem;
+  margin: 0 0 .45rem;
+  padding: 0;
+  list-style: none;
+}
+.cover-foot a { color: rgba(255, 255, 255, .9); }
+.cover-foot a:hover { color: var(--husk); text-decoration: none; }
+
+@media (min-width: 768px) {
+  .glass__head { padding: 1.5rem 1.9rem; }
+  .glass__body { padding: 1.75rem 1.9rem; }
+  .glass__hint,
+  .glass__result { padding: 1.5rem 1.9rem; }
+}
+
+@media (max-width: 991.98px) {
+  /* จอเล็กให้ปุ่มค้นหาอยู่เต็มแถวของตัวเอง */
+  .glass__actions { margin-top: .25rem; }
+}
+
+/* ============================================================
+   23. หน้าปฏิทินการศึกษาแบบกรอบโปร่งใส (mjucalender.html)
+   ============================================================ */
+.glass__sub {
+  margin-top: .2rem;
+  font-size: .84rem;
+  color: rgba(255, 255, 255, .78);
+}
+
+/* แถบสรุปกำหนดการถัดไป */
+.glass__strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem .8rem;
+  padding: .9rem 1.35rem;
+  background: rgba(217, 154, 43, .18);
+  border-bottom: 1px solid rgba(255, 255, 255, .18);
+}
+.strip-label {
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .8);
+}
+.strip-value {
+  font-family: var(--ff-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--husk);
+}
+.strip-what { font-size: .88rem; color: rgba(255, 255, 255, .9); }
+
+/* ตารางบนพื้นโปร่งใส */
+.glass__table { padding: 0 0 .35rem; }
+
+.gcal { width: 100%; border-collapse: collapse; color: #fff; }
+.gcal caption {
+  padding: 1.1rem 1.35rem .6rem;
+  text-align: left;
+  font-family: var(--ff-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+.gcal th,
+.gcal td { text-align: left; }
+
+.gcal__group td {
+  padding: .7rem 1.35rem .4rem;
+  background: rgba(9, 24, 16, .3);
+  font-family: var(--ff-display);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--husk);
+}
+
+/* จอเล็ก: แปลงแถวเป็นการ์ด ไม่ให้เลื่อนแนวนอน */
+@media (max-width: 1023.98px) {
+  .gcal thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .gcal,
+  .gcal caption,
+  .gcal tbody,
+  .gcal tr,
+  .gcal td { display: block; width: 100%; }
+
+  .gcal tbody tr {
+    padding: .85rem 1.35rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .14);
+  }
+  .gcal tbody tr:last-child { border-bottom: 0; }
+
+  .gcal td {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .3rem 1rem;
+    padding: .18rem 0;
+    font-size: .88rem;
+  }
+  .gcal td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-size: .76rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, .7);
+  }
+  .gcal td[data-label="รายการ"] {
+    display: block;
+    margin-bottom: .3rem;
+    font-family: var(--ff-display);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .gcal td[data-label="รายการ"]::before { content: none; }
+  .gcal__sub { padding-left: 0 !important; }
+  /* แถวหัวข้อกลุ่มไม่ต้องเว้นซ้ายซ้ำกับ padding ของ tr */
+  .gcal__group td { padding-inline: 0; }
+  .gcal__group td::before { content: none; }
+}
+
+/* จอกว้าง: ตารางเต็มรูปแบบ */
+@media (min-width: 1024px) {
+  .gcal thead th {
+    padding: .8rem 1.35rem;
+    background: rgba(9, 24, 16, .45);
+    font-family: var(--ff-display);
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--husk);
+    white-space: nowrap;
+  }
+  .gcal tbody td {
+    padding: .7rem 1.35rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+    font-size: .9rem;
+    vertical-align: top;
+  }
+  .gcal tbody td.tabular { white-space: nowrap; }
+  .gcal tbody tr:hover { background: rgba(255, 255, 255, .08); }
+  .gcal tbody tr.gcal__group:hover { background: rgba(9, 24, 16, .3); }
+  .gcal__sub { padding-left: 2.3rem !important; color: rgba(255, 255, 255, .78); }
+}
+
+/* ชิปสถานะบนพื้นเข้ม ต้องสว่างกว่าปกติจึงจะอ่านออก */
+.glass .chip--done { background: rgba(255, 255, 255, .2); color: rgba(255, 255, 255, .88); }
+.glass .chip--now { background: rgba(126, 217, 163, .25); color: #b7f0d0; }
+.glass .chip--next { background: rgba(217, 154, 43, .28); color: #f5d08f; }
+
+.legend-glass {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.4rem;
+  font-size: .86rem;
+  color: rgba(255, 255, 255, .88);
+}
+.legend-glass > span {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.glass__foot-note {
+  margin-top: .9rem;
+  font-size: .8rem;
+  color: rgba(255, 255, 255, .7);
+}
+
+@media (min-width: 768px) {
+  .glass__strip { padding: 1rem 1.9rem; }
+  .gcal caption { padding-inline: 1.9rem; }
+  .gcal__group td { padding-inline: 1.9rem; }
+  .gcal tbody tr { padding-inline: 1.9rem; }
+}
+
+@media (min-width: 1024px) {
+  .gcal thead th,
+  .gcal tbody td { padding-inline: 1.9rem; }
+  .gcal__sub { padding-left: 2.9rem !important; }
+}
+
+/* ---------- 24. หัวข้อและเส้นคั่นในเมนู dropdown ---------- */
+.menu-drop .dropdown-header {
+  margin: .35rem 0 .15rem;
+  padding: .3rem .9rem;
+  font-family: var(--ff-body);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.menu-drop .dropdown-divider {
+  margin: .4rem .5rem;
+  border-top: 1px solid var(--line);
+  opacity: 1;
+}
+
+/* ปุ่มสามขีดในแถบหัวสีขาวของหน้า index/calendar/signin */
+.masthead .home-burger { flex: 0 0 auto; }
